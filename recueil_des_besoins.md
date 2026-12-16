@@ -10,22 +10,6 @@ Le projet comprend aussi tout ce qui permet de reconstruire et faire évoluer le
 
 **Livrables (déposés sur le dépôt Git) :** ce recueil des besoins, les spécifications, les tests d'acceptation, les fichiers de configuration, le script de déploiement et la documentation technique. Une démonstration orale a lieu le vendredi 18 décembre 2026 de 14 h à 16 h.
 
-## 
-
-## 
-
-## 
-
-## 
-
-## 
-
-## 
-
-## 
-
-## 
-
 ## **Chapitre 2 – Terminologie employée / Glossaire**
 
 **Ferme de calcul (cluster)** : ensemble de machines reliées en réseau qui se partagent l'exécution de programmes. Ici : 1 Rpi4 \+ 4 Rpi0.
