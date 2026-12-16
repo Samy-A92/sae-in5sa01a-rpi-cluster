@@ -1,0 +1,16 @@
+Host p1
+    HostName 172.19.181.1
+    User pi
+    IdentityFile <clée_ssh>
+Host p2
+    HostName 172.19.181.2
+    User pi
+IdentityFile <clée_ssh>
+Host p3
+    HostName 172.19.181.3
+    User pi
+IdentityFile <clée_ssh>
+Host p4
+    HostName 172.19.181.4
+    User pi
+IdentityFile <clée_ssh>
