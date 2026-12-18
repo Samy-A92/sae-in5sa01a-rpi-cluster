@@ -10,7 +10,6 @@ Infrastructure de ferme de calcul répartie construite autour d'un **Raspberry P
 
 ## Structure du dépôt et branches
 
-- `main` : version de référence validée à chaque jalon du projet.
 - `feat/cluster-network-ssh` : configuration réseau (`br0` / `brint`), USB gadget, accès SSH / Tailscale et clés Ed25519.
 - `feat/slurm-setup` : configuration NFS, MUNGE et SLURM (`slurmctld`, `slurmd`).
 - `feat/parallel-computing` : scripts de test, jobs unitaires, séries de jobs (`job array`) et benchmarks.
