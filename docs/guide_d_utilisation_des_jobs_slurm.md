@@ -4,35 +4,35 @@ Ce document explique le cycle de vie d'un job sur le cluster **SAE IN5SA01A** (`
 
 ## 1. Fonctionnement interne (flux d'exécution)
 
-Le répertoire `/home/pi/shared` est exporté en **NFS** depuis le `RPi 4` et monté sur les nœuds `p1`–`p4`. L'authentification des ordres entre démons repose sur **MUNGE**, avec une synchronisation horaire assurée par `chrony` (le `RPi 4` servant de référence).
+Le répertoire `/home/pi/shared` est exporté en **NFS** depuis le `RPi 4` et monté sur les nœuds `p1`–`p4`. L'authentification des ordres entre démons repose sur **MUNGE**, avec une synchronisation horaire assurée par `chrony` (le `RPi 4` servant de référence pour le serveur temporel).
 
 ```text
 [RPi 4 : Contrôleur]                         [p1 : Nœud de calcul]
         │                                             │
 1. Vous lancez : sbatch mon_job.sh                    │
-   (qui appelle python3 /home/pi/shared/test.py)      │
+   (qui appelle python3 /home/pi/shared/<nom>/test.py)│
         │                                             │
 2. slurmctld vérifie que p1 est libre                 │
    et envoie l'ordre (signé par MUNGE) ──────────────►│
         │                                             │ 3. slurmd valide le jeton MUNGE
-        │                                             │    et lance python3 /home/pi/shared/test.py
+        │                                             │    et lance python3 /home/pi/shared/<nom>/test.py
         │                                             │    (lu via NFS depuis le RPi 4)
         │                                             │
         │                                             │ 4. p1 écrit la sortie console
-        │                                             │    dans /home/pi/shared/slurm-1.out
+        │                                             │    dans /home/pi/shared/<nom>/slurm-1.out
         │                                             │    (stocké physiquement sur le RPi 4)
         │                                             │
 5. slurmctld marque le job terminé ◄──────────────────│ (fin d'exécution)
         │
 6. Vous lisez le résultat sur le RPi 4 :
-   cat /home/pi/shared/slurm-1.out
+   cat /home/pi/shared/<nom>/slurm-1.out
 ```
 
 ## 2. Préparer son espace et soumettre un job
 
-1. **Compte et dossier dédié :** si vous n'avez pas encore de compte isolé sur le cluster, l'administrateur le crée via `create_cluster_user <utilisateur>` (réplication de l'UID sur `p1`–`p4` et dossier personnel sous `/home/pi/shared/<utilisateur>`, avec accès réservé à l'utilisateur, à `pi` via ACL et à l'administration).
-2. **Dépôt des fichiers :** placez votre script ou programme (par exemple `test.py` ou un `.jar`) et votre script de soumission `mon_job.sh` dans le répertoire partagé (`/home/pi/shared` ou votre sous-dossier dédié).
-3. **Soumission :** connectez-vous en SSH sur le `RPi 4` puis lancez :
+1. **Compte et dossier dédié :** si vous n'avez pas encore de compte isolé sur le cluster, l'administrateur le crée via `sudo create_cluster_user <utilisateur>` (réplication de l'UID sur `p1`–`p4` et dossier personnel sous `/home/pi/shared/<utilisateur>`, avec accès réservé à l'utilisateur, à `pi` via ACL pour l'administration).
+3. **Dépôt des fichiers :** placez votre script ou programme (par exemple `test.py` ou un `.jar`) et votre script de soumission `mon_job.sh` dans le répertoire partagé (`/home/pi/shared` ou votre sous-dossier dédié).
+4. **Soumission :** connectez-vous en SSH sur le `RPi 4` puis lancez :
 
 ```bash
 sbatch mon_job.sh
