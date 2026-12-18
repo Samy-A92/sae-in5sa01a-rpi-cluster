@@ -1,0 +1,48 @@
+#!/bin/bash
+set -e
+
+# Si le paramètre est manquant
+if [ -z "$1" ]; then
+    echo "Paramètre manquant."
+    exit 1
+fi
+
+# LES VARIABLES
+USER_NAME="$1"
+GROUP_NAME="cluster_users"
+SHARED_DIR="/home/pi/shared"
+USER_DIR="$SHARED_DIR/$USER_NAME"
+NODES=("p1" "p2" "p3" "p4")
+
+# Permet de vérifier si l'utilisateur existe déjà sur le cluster
+if id "$USER_NAME" &>/dev/null; then
+    echo "Erreur : l'utilisateur '$USER_NAME' existe déjà sur le cluster."
+    exit 1
+fi
+
+# Création du compte
+sudo adduser --gecos "" "$USER_NAME"
+sudo usermod -aG "$GROUP_NAME" "$USER_NAME"
+
+# Récupérer l'UID attribué automatiquement sur le cluster
+USER_UID=$(id -u "$USER_NAME")
+echo "UID attribué : $USER_UID"
+
+# Réplique la création sur les noeuds
+for host in "${NODES[@]}"; do
+    sudo -u pi ssh pi@"$host" "sudo adduser --uid $USER_UID --disabled-password --gecos '' $USER_NAME && sudo usermod -aG $GROUP_NAME $USER_NAME"
+done
+
+# Création et isolation d'un dossier personnel sur le NFS
+sudo mkdir -p "$USER_DIR"
+sudo chown "$USER_NAME":"$GROUP_NAME" "$USER_DIR"
+sudo chmod 700 "$USER_DIR"
+
+# Donne tous les droits à 'pi' sur ce dossier et les futurs fichiers
+sudo setfacl -R -m u:pi:rwx "$USER_DIR"
+sudo setfacl -R -d -m u:pi:rwx "$USER_DIR"
+
+echo "Terminé !"
+echo "L'utilisateur '$USER_NAME' (UID $USER_UID) a été créer."
+echo "Son dossier se trouve sur le chemin suivant : $USER_DIR"
+
