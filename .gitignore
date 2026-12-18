@@ -1,0 +1,52 @@
+# Traces et sorties SLURM / calcul parallèle
+slurm-*.out
+slurm-*.err
+*.out
+*.err
+results/
+traces/
+
+# Artefacts de compilation Java / C / Python
+*.class
+*.jar
+*.o
+*.so
+*.out.dSYM/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Clés, secrets et empreintes SSH / MUNGE (sécurité)
+id_ed25519
+id_ed25519*
+id_rsa
+id_rsa*
+*.pem
+*.key
+known_hosts
+known_hosts.old
+munge.key
+*.secret
+*.env
+
+# Sauvegardes de configuration et fichiers temporaires système
+*.save
+*.bak
+*.swp
+*~
+*.tmp
+*.log
+
+# Archives et images système (éviter d'alourdir le dépôt)
+*.img
+*.iso
+*.zip
+!docs/pdf/*.pdf
+
+# Fichiers d'environnement OS / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
